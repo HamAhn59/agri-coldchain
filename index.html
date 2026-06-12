@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學術分析報告：台灣電商經營策略與農產品冷鏈物流</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1e3a8a; /* 學術深藍 */
+            --secondary-color: #3b82f6; /* 科技亮藍 */
+            --dark-color: #1f2937; /* 深灰字體 */
+            --light-bg: #f9fafb; /* 淺背景色 */
+            --card-bg: #ffffff;
+            --accent-color: #f59e0b; /* 琥珀橘 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--dark-color);
+            background-color: var(--light-bg);
+            line-height: 1.7;
+        }
+
+        /* 導覽列 */
+        nav {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        .nav-logo {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 主視覺區（Hero Section） */
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+        }
+        .course-badge {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        .abstract-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            text-align: left;
+            margin-top: 2rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .abstract-box h3 {
+            margin-bottom: 0.8rem;
+            color: #60a5fa;
+            font-size: 1.3rem;
+        }
+        .abstract-box p {
+            font-weight: 300;
+            font-size: 1.05rem;
+        }
+
+        /* 區塊通用樣式 */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+            font-weight: 700;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* 研究發現區 */
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .finding-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+        .finding-card:hover {
+            transform: translateY(-5px);
+        }
+        .finding-card i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        .finding-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        /* 影音成果區 */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2.5rem;
+        }
+        @media (max-width: 768px) {
+            .media-grid { grid-template-columns: 1fr; }
+        }
+        .media-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .media-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        video {
+            width: 100%;
+            border-radius: 6px;
+            background-color: #000;
+        }
+        .audio-player-wrapper {
+            background: #f3f4f6;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        audio {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        /* 文檔下載/嵌入區 */
+        .document-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2.5rem;
+        }
+        @media (max-width: 768px) {
+            .document-grid { grid-template-columns: 1fr; }
+        }
+        .document-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+        .document-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        .pdf-container {
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 按鈕樣式 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        .btn-block {
+            width: 100%;
+        }
+
+        /* 團隊成員區 */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        .team-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+        .member-img-box {
+            width: 100%;
+            height: 280px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+            position: relative;
+        }
+        .member-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .member-info {
+            padding: 2rem;
+            text-align: left;
+        }
+        .member-info h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 0.2rem;
+            text-align: center;
+        }
+        .member-dep {
+            color: #6b7280;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .member-bio {
+            font-size: 0.95rem;
+            color: #4b5563;
+            text-align: justify;
+            text-indent: 2rem;
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid #1e293b;
+        }
+        footer p {
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo"><i class="fa-solid fa-graduation-cap"></i> 期末專題成果展</div>
+            <ul class="nav-links">
+                <li><a href="#findings">重要發現</a></li>
+                <li><a href="#media">影音成果</a></li>
+                <li><a href="#documents">研究報告</a></li>
+                <li><a href="#team">團隊成員</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="header-container">
+            <span class="course-badge">課程名稱：電子商務經營策略特論</span>
+            <h1>整合服務品質與物流創新：<br>台灣電商經營策略與農產品冷鏈物流之學術分析報告</h1>
+            
+            <div class="abstract-box">
+                <h3><i class="fa-solid fa-file-text"></i> 專題摘要</h3>
+                <p>本報告旨在綜合分析台灣線上購物服務品質、垂直電商經營策略，以及新興農產品冷鏈物流的商業模式與技術優化。研究首先運用 Kano 二維品質模式探討線上購物環境中的關鍵服務要素，發現「效率」與「實現性」是影響顧客滿意度的核心。其次，透過對創業家兄弟、Pinkoi 與 honestbee 等垂直電商的個案研究，揭示了其「輕資產」模式與數據驅動的競爭優勢。</p>
+                <p style="margin-top: 1rem;">此外，針對近年來政府投入 126 億元建置的全國冷鏈物流重大建設，本研究探討了冷鏈物流在農產品保鮮與價格穩定上的實務效益，並利用商業模式九宮格釐清冷鏈產業的關鍵資源為土地與技術。最後，本研究引入環境永續觀點，分析基於碳排放優化的多貨艙車輛路徑規劃（VRP），證實介觀模型能有效在物流成本與減碳目標間達成平衡。綜合而言，電子商務與冷鏈物流的深度整合將是台灣農業轉型與電商持續成長的關鍵動力。</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="findings">
+        <h2 class="section-title">重要研究發現</h2>
+        <div class="findings-grid">
+            <div class="finding-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h4>1. 數據驅動服務品質優化</h4>
+                <p>研究導入 e-SERVQUAL 與 Kano 二維品質模型，發現「效率」與「實現性」是影響線上購物滿意度的核心必要品質。業者應客觀排序改善項目，將資源精準投入關鍵服務要素。</p>
+            </div>
+            <div class="finding-card">
+                <i class="fa-solid fa-boxes-packing"></i>
+                <h4>2. 垂直電商之輕資產優勢</h4>
+                <p>透過個案分析，Pinkoi 與創業家兄弟等垂直電商利用「輕資產模式」與精準的大數據分析，能快速因應市場變化，比傳統電商更具備細分市場的動態競爭優勢。</p>
+            </div>
+            <div class="finding-card">
+                <i class="fa-solid fa-snowflake"></i>
+                <h4>3. 126億冷鏈與調節供需</h4>
+                <p>國家級 126 億冷鏈基礎建設能有效克服農產品易腐特性，延長保存期限。冷鏈物流不僅能調節產季差異、穩定國內市場價格，更具備提升台灣農產品國際外銷競爭力的極高潛力。</p>
+            </div>
+            <div class="finding-card">
+                <i class="fa-solid fa-leaf"></i>
+                <h4>4. 低碳物流之路徑優化平衡</h4>
+                <p>引入綠色永續思維，透過基於碳排放優化的多貨艙車輛路徑規劃（VRP），證實利用介觀模型能有效在物流配送成本與國家 2050 淨零排放目標之間達成經濟與環境的雙贏平衡。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="media" style="background-color: #f3f4f6;">
+        <h2 class="section-title">影音成果展示</h2>
+        <div class="media-grid">
+            <div class="media-card">
+                <h3><i class="fa-solid fa-video"></i> VideoOverview 教學影片</h3>
+                <video controls poster="">
+                    <source src="video/video-overview.mp4" type="video/mp4">
+                    您的瀏覽器不支援播放此影片，請點擊下方按鈕下載觀看。
+                </video>
+                <div style="margin-top: 1.5rem;">
+                    <a href="video/video-overview.mp4" download class="btn btn-block"><i class="fa-solid fa-download"></i> 下載教學影片 (MP4)</a>
+                </div>
+            </div>
+
+            <div class="media-card">
+                <h3><i class="fa-solid fa-podcast"></i> Podcast 成果對談</h3>
+                <div class="audio-player-wrapper">
+                    <p style="font-weight: 500; margin-bottom: 0.5rem; color: var(--primary-color);">餐桌上的新鮮革命——農產電商與 126 億冷鏈戰略</p>
+                    <audio controls>
+                        <source src="audio/podcast.mp3" type="audio/mpeg">
+                        您的瀏覽器不支援線上播放音檔。
+                    </audio>
+                </div>
+                <p style="font-size: 0.9rem; color: #6b7280; margin-bottom: 1.5rem;">
+                    <strong>節目簡介：</strong>由主持人 A 與冷鏈專家 B 進行深度對談，將硬核的學術報告轉化為大眾易懂的精彩故事，剖析電商如何利用 126 億冷鏈戰略守護餐桌上的新鮮。
+                </p>
+                <a href="pdf/transcript.pdf" download class="btn btn-block"><i class="fa-solid fa-file-arrow-down"></i> 下載 Podcast 完整逐字稿 (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="documents">
+        <h2 class="section-title">學術報告與簡報成果</h2>
+        <div class="document-grid">
+            <div class="document-card">
+                <h3><i class="fa-solid fa-file-pdf"></i> 1. 完整研究報告</h3>
+                <div class="pdf-container">
+                    <iframe src="pdf/research-report.pdf"></iframe>
+                </div>
+                <a href="pdf/research-report.pdf" download class="btn"><i class="fa-solid fa-download"></i> 下載完整研究報告 (PDF)</a>
+            </div>
+
+            <div class="document-card">
+                <h3><i class="fa-solid fa-file-powerpoint"></i> 2. 成果簡報 (PPT轉PDF)</h3>
+                <div class="pdf-container">
+                    <iframe src="pdf/presentation.pdf"></iframe>
+                </div>
+                <a href="pdf/presentation.pdf" download class="btn"><i class="fa-solid fa-download"></i> 下載成果簡報 (PDF)</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" style="background-color: #ffffff;">
+        <h2 class="section-title">團隊成員介紹</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="member-img-box">
+                    <img src="img/member-hsu.jpg" alt="許心宜">
+                </div>
+                <div class="member-info">
+                    <h3>許心宜</h3>
+                    <div class="member-dep">國立屏東科技大學 農企業管理系 二年級</div>
+                    <p class="member-bio">大家好我是許心宜，目前就讀於國立屏東科技大學農企業管理系二年級。在校期間除了學習管理、行銷及農業相關專業知識外，也積極培養實務能力，並取得文書處理及會計相關證照，希望透過專業技能的累積提升自身競爭力。我是一個細心且善於觀察的人，平時能夠敏銳察覺周遭環境的變化，也能留意他人的情緒與需求，因此在人際互動及團隊合作方面表現良好。面對工作時，我重視細節與效率，能夠有條理地完成交辦事項，並以認真負責的態度面對每一項任務。此外，我樂於學習新事物，遇到問題時會主動思考並尋求解決方法，不斷從經驗中成長。我相信良好的溝通能力與團隊合作精神是完成工作的重要關鍵，因此我也持續培養自己的表達能力與應變能力。未來希望能將所學知識與實務經驗結合，透過不斷學習與挑戰自我，提升專業能力，並在工作崗位上發揮所長，為團隊及公司創造價值。</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="member-img-box">
+                    <img src="img/member-fang.jpg" alt="方姿人">
+                </div>
+                <div class="member-info">
+                    <h3>方姿人</h3>
+                    <div class="member-dep">國立屏東科技大學 農企業管理系 二年級</div>
+                    <p class="member-bio">大家好，我是方姿人，目前就讀國立屏東科技大學農企業管理系二年級。我是一個個性比較慢熱的人，但做事冷靜、細心，也較有責任感。面對新的環境或挑戰時，我願意主動學習和嘗試，因此培養出不錯的適應能力和行動力。平常在團體作業中，我常負責資料整理、文書製作以及統整大家的意見，讓團隊能夠更有效率地完成任務。在工作經驗方面，我曾經擔任統一超食代股份有限公司的產線工作員、麻古茶坊擔任櫃檯人員、協助家中的蔬果批發事業，負責櫃檯與會計相關工作。這些經驗讓我學習到如何與不同的人溝通合作，也讓我了解細心與責任感在工作上的重要性。目前剛考取無人機操作證及行銷策劃證照，希望透過專業證照的取得，提升自己的競爭力，並為未來職涯發展做好準備。未來我希望能結合自己在農業管理、食品相關知識以及行銷能力上的學習，持續探索更多可能性，也期待透過不斷學習與累積經驗，成為一位具備專業能力且能為團隊創造價值的人。</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="member-img-box">
+                    <img src="img/member-chen.jpg" alt="陳宜琳">
+                </div>
+                <div class="member-info">
+                    <h3>陳宜琳</h3>
+                    <div class="member-dep">國立屏東科技大學 農企業管理系 二年級</div>
+                    <p class="member-bio">大家好，我是陳宜琳，目前就讀國立屏東科技大學農企業管理系二年級。我是一個喜歡閱讀、探索新事物以及挑戰各種可能性的人，對未知的事物總是充滿好奇心，也樂於嘗試不同的挑戰，從過程中累積經驗並提升自己。我擅長觀察與分析，喜歡從細節中發現問題，並思考更有效率的解決方式。無論是在學習或生活中，我都習慣先觀察、再思考、最後採取行動，因此能夠較快掌握環境狀況並做出適當判斷。此外，我也享受一個人的時間。對我而言，獨處並不是孤單，而是整理思緒、沉澱自我以及充實自己的重要方式。我喜歡透過閱讀與思考來拓展視野，並在安靜的環境中規劃目標與未來方向。未來我希望持續培養自己的專業能力與解決問題的能力，保持學習熱忱與挑戰精神，不斷突破自我，成為一位兼具專業知識、獨立思考與實踐能力的人。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 國立屏東科技大學 農企業管理系. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #475569;">國立屏東科技大學「電子商務經營策略特論」期末成果發表</p>
+    </footer>
+
+</body>
+</html>
